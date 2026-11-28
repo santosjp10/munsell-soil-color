@@ -3,64 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1e3a4b">
+<meta name="theme-color" content="#F8F4EB">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Cor do Solo · Munsell</title>
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',Roboto,system-ui,sans-serif}
-body{margin:0;background:#1e3a4b;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:10px}
-#app{width:100%;max-width:520px;background:#ecf0f3;border-radius:28px;box-shadow:0 15px 30px rgba(0,0,0,.5);padding:16px 14px 22px}
-h2{margin:0 0 4px;font-weight:600;color:#113946;display:flex;align-items:center;gap:6px;font-size:1.3rem}
-h3{margin:14px 0 6px;color:#113946;font-size:1.02rem}
-.badge{background:#116466;color:#fff;font-size:.68rem;padding:4px 10px;border-radius:30px;margin-left:auto;white-space:nowrap}
-.sub{font-size:.78rem;color:#3b5768;margin:0 0 8px}
-.stage{position:relative;background:#1e3a4b;border-radius:20px;padding:6px;margin:8px 0;box-shadow:inset 0 2px 6px #0f2632}
-.stage video,.stage canvas.base{width:100%;height:auto;border-radius:15px;display:block;background:#3b5e70;border:2px solid #9bb7c9}
+:root{--paper:#F8F4EB;--ink:#241C14;--mut:#65584A;--line:#DCD2BF;--acc:#9A4A1E;--card:#FFFDF8;--ok:#3F5A22;--okbg:#E3E8CF;--warn:#6E4300;--warnbg:#F6E3BE;--bad:#8A2A1B;--badbg:#F3D2CB}
+*{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body{margin:0;background:#E4DCCB;color:var(--ink)}
+#app{width:100%;max-width:520px;min-height:100vh;margin:0 auto;background:var(--paper);padding:22px 18px 96px;box-shadow:0 0 40px rgba(60,40,20,.2)}
+.serif,h2{font-family:'Source Serif 4',Georgia,serif}
+h2{margin:6px 0 0;font-size:1.75rem;font-weight:700;line-height:1.15}
+h3{margin:0;font-size:1rem;font-weight:600}
+.cap{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.mut{color:var(--mut)}.small{font-size:.82rem}
+.between{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.segs{display:flex;gap:6px;margin:10px 0 0}.seg{flex:1;height:4px;border-radius:2px;background:var(--line)}.seg.on{background:var(--acc)}
+.stage{position:relative;margin:14px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#3b2f23}
+.stage video,.stage canvas.base{width:100%;height:auto;display:block;background:#3b2f23}
 .stage canvas.base{display:none}
-.stage canvas.ov{position:absolute;left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 16px);border-radius:15px;touch-action:manipulation;display:none}
-.hint{font-size:.82rem;border-radius:14px;padding:7px 12px;margin:6px 0;background:#dfe9f0;color:#1a414f}
-.hint.warn{background:#f8e3c2;color:#774d2b}.hint.bad{background:#f5c6c0;color:#7a2118}.hint.ok{background:#d3ecd9;color:#1d5a2f}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-button,.btn{background:#fff;border:1px solid #b6d3e3;border-radius:50px;padding:11px 14px;font-size:.88rem;font-weight:600;color:#113946;box-shadow:0 3px 6px rgba(0,0,0,.1);flex:1 1 auto;min-width:104px;cursor:pointer;text-align:center;display:inline-block}
-button:active,.btn:active{background:#d2e5f0;transform:scale(.97)}
-button:disabled{opacity:.4;pointer-events:none}
-button.primary{background:#116466;color:#fff;border-color:#116466}
-button.small{padding:7px 10px;font-size:.78rem;min-width:0}
-.steps{display:flex;gap:6px;margin:8px 0}
-.step{flex:1;text-align:center;font-size:.72rem;padding:6px 2px;border-radius:12px;background:#d3dfe7;color:#4d6b7c}
-.step.on{background:#116466;color:#fff;font-weight:700}.step.done{background:#a9d4c4;color:#164a3a}
-.card{background:#fff;border-radius:22px;padding:12px 14px;margin:10px 0;border:1px solid #aac3d2}
-.result{background:#d9e6f0;border-left:8px solid #6b4f3c;box-shadow:0 5px 0 #7a5f4b;border-radius:22px;padding:14px;margin:12px 0;display:none}
-.mun{font-size:2rem;font-weight:700;color:#2d1f14;letter-spacing:.5px;line-height:1.1}
-.mname{font-size:.95rem;color:#4a3626;margin:2px 0 6px}
-.sw{display:flex;gap:8px;margin:8px 0}.sw div{flex:1;border-radius:14px;height:46px;border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.3);font-size:.68rem;color:#fff;text-shadow:0 0 3px #000;padding:4px 8px;display:flex;align-items:flex-end}
-.top3{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:4px}.top3 td{padding:4px 6px;border-bottom:1px solid #c0d2de}
-.lab{font-family:monospace;background:#2e4d5e;color:#f0f9ff;padding:8px 12px;border-radius:30px;font-size:.82rem;margin:8px 0 0}
-label{font-size:.78rem;color:#2a4a5a;display:block;margin-bottom:2px}
-input,select,textarea{width:100%;border:1px solid #b6d3e3;border-radius:12px;padding:9px 10px;font-size:.9rem;background:#fff;color:#113946}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.s-item{border-bottom:1px solid #c9d8e2;padding:7px 0;font-size:.84rem;color:#1a414f;display:flex;gap:8px;align-items:center}
-.s-item .dot{width:26px;height:26px;border-radius:8px;border:1px solid #fff;box-shadow:0 1px 3px #0006;flex:none}
-.s-item .t{flex:1}.s-item small{color:#5a7686;display:block}
-details{background:#fff;border:1px solid #aac3d2;border-radius:18px;padding:8px 12px;margin:10px 0}summary{font-weight:600;color:#113946;cursor:pointer;font-size:.92rem}
-details ul{padding-left:18px;margin:6px 0;font-size:.82rem;color:#1a414f}
-.foot{font-size:.7rem;color:#3b5768;text-align:center;margin-top:14px;line-height:1.35}
-.disc{background:#f8e3c2;border-radius:16px;padding:9px 13px;color:#774d2b;font-size:.78rem;margin-top:10px}
+.stage canvas.ov{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:manipulation;display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0 0}
+.hint{font-size:.9rem;line-height:1.4;border-radius:12px;padding:10px 14px;margin:12px 0 0;background:#EFE8D9;color:var(--ink)}
+.hint.ok{background:var(--okbg);color:var(--ok)}.hint.warn{background:var(--warnbg);color:var(--warn)}.hint.bad{background:var(--badbg);color:var(--bad)}
+.guide{display:none;align-items:center;gap:14px}.guide b{font-weight:600}
+.actions{display:flex;gap:10px;margin:12px 0 0;flex-wrap:wrap}
+button,.btn{font:inherit;font-size:.95rem;font-weight:600;min-height:48px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;flex:1 1 auto;text-align:center}
+button:active,.btn:active{transform:scale(.98)}
+button:disabled{opacity:.45;pointer-events:none}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff;min-height:52px;font-size:1rem}
+.sm{min-height:44px;font-size:.85rem;padding:0 12px}
+.qrow{display:flex;justify-content:space-between;gap:10px;min-height:40px;align-items:center;border-bottom:1px solid var(--line);font-size:.92rem}.qrow:last-child{border-bottom:0}
+.scale{position:relative;height:8px;display:flex;gap:2px;margin:10px 0 4px}.scale i{display:block;height:8px}
+.scale .mk{position:absolute;top:-5px;width:3px;height:18px;background:var(--ink);border-radius:2px}
+.scl{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mut)}
+.result{display:none;margin:18px 0 0}
+.rhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+.mun{font-size:3.1rem;font-weight:700;line-height:1;letter-spacing:.01em}
+.pill{font-size:.8rem;font-weight:600;border-radius:20px;padding:6px 12px;background:var(--okbg);color:var(--ok)}
+.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.bad{background:var(--badbg);color:var(--bad)}
+.mname{font-size:1.05rem;margin:6px 0 0}
+.pg{display:grid;gap:4px;align-items:center;margin-top:10px}
+.pg .cl{font-size:.75rem;font-weight:600;color:var(--mut);text-align:center}.pg .rl{font-size:.75rem;font-weight:600;color:var(--mut);text-align:right;padding-right:2px}
+.cell{height:30px;border-radius:5px;position:relative}.cell.empty{border:1px dashed var(--line)}
+.cell.best{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.cell .rk{position:absolute;right:-3px;top:-6px;width:17px;height:17px;border-radius:50%;background:var(--ink);color:#fff;font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--paper)}
+.sw{display:flex;gap:8px;margin:12px 0 0}.sw div{flex:1;height:46px;border-radius:10px;color:#fff;font-size:.8rem;font-weight:600;padding:0 12px;display:flex;align-items:center;text-shadow:0 0 3px rgba(0,0,0,.5)}
+.t3{margin-top:8px}.t3 .r{display:flex;align-items:center;gap:10px;min-height:40px;border-bottom:1px solid var(--line);font-size:.95rem}
+.t3 .r i{width:20px;height:20px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}.t3 .r b{flex:1;font-weight:600}
+.labline{font-size:.82rem;color:var(--mut);margin-top:10px}
+label{font-size:.78rem;color:var(--mut);display:block;margin-bottom:3px;font-weight:500}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:.95rem;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:auto;min-height:0}input[type=range]{padding:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.s-item{display:flex;gap:12px;align-items:center;min-height:72px;border-bottom:1px solid var(--line)}.s-item:last-child{border-bottom:0}
+.dot{width:46px;height:46px;border-radius:50%;flex:none;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line)}
+.s-item .t{flex:1;line-height:1.35;font-size:1rem}.s-item small{display:block;color:var(--mut);font-size:.82rem}
+.chk{display:flex;flex-direction:column;align-items:flex-end;font-size:.72rem;font-weight:600;color:var(--ok);gap:2px}.chk.diff{color:var(--warn)}
+.empty{padding:18px 4px;font-size:.9rem;color:var(--mut)}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-top:5px}.bar i{display:block;height:8px;border-radius:4px;background:var(--acc)}
+.vrow{display:flex;justify-content:space-between;font-size:.9rem;margin-top:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:12px 0 0}summary{font-weight:600;cursor:pointer;min-height:32px;display:flex;align-items:center}
+details ul{padding-left:18px;margin:6px 0;font-size:.88rem;line-height:1.5}
+.disc{background:var(--warnbg);border-radius:14px;padding:11px 14px;color:var(--warn);font-size:.82rem;margin-top:14px;line-height:1.45}
+.foot{font-size:.72rem;color:var(--mut);text-align:center;margin-top:14px;line-height:1.4}
+nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;height:64px;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:5}
+nav.tabs button{flex:1;border:0;border-radius:0;background:none;flex-direction:column;gap:3px;font-size:.72rem;color:var(--mut);box-shadow:none;min-height:64px}
+nav.tabs button.on{color:var(--acc)}
 </style>
 </head>
 <body>
 <div id="app">
-  <h2>🌾 Cor do Solo (Munsell) <span class="badge">v2 · campo</span></h2>
-  <p class="sub">Estimativa da notação Munsell por câmera + cartão de referência.</p>
 
-  <div class="steps" id="steps">
-    <div class="step on" data-s="0">1 · Foto</div>
-    <div class="step" data-s="1">2 · Cartão</div>
-    <div class="step" data-s="2">3 · Solo</div>
-    <div class="step" data-s="3">4 · Salvar</div>
-  </div>
+<section id="v_measure">
+  <div class="between"><span class="cap" id="sampleTag">AMOSTRA A001</span><span class="cap" id="stepNo">PASSO 1 DE 3</span></div>
+  <div class="segs"><i class="seg" data-s="0"></i><i class="seg" data-s="1"></i><i class="seg" data-s="2"></i></div>
+  <h2 id="stepTitle">Foto</h2>
 
   <div class="stage">
     <video id="video" autoplay playsinline muted></video>
@@ -69,85 +90,104 @@ details ul{padding-left:18px;margin:6px 0;font-size:.82rem;color:#1a414f}
   </div>
   <div id="hint" class="hint">Iniciando câmera…</div>
 
-  <div class="row">
-    <button id="btnCapture" class="primary">📸 Capturar</button>
-    <label class="btn" for="fileIn" style="margin:0">🖼️ Abrir foto</label>
+  <div id="guide" class="card guide">
+    <svg width="76" height="54" viewBox="0 0 76 54" role="img" aria-label="Ordem dos cantos: superior esquerdo, superior direito, inferior direito, inferior esquerdo" style="flex:none"><rect x="10" y="9" width="56" height="36" rx="2" fill="none" stroke="#65584A" stroke-dasharray="4 3"/><g font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle"><circle cx="10" cy="9" r="8" fill="#9A4A1E"/><text x="10" y="12.5" fill="#fff">1</text><circle cx="66" cy="9" r="8" fill="#9A4A1E"/><text x="66" y="12.5" fill="#fff">2</text><circle cx="66" cy="45" r="8" fill="#9A4A1E"/><text x="66" y="48.5" fill="#fff">3</text><circle cx="10" cy="45" r="8" fill="#9A4A1E"/><text x="10" y="48.5" fill="#fff">4</text></g></svg>
+    <div><b>Toque os 4 cantos da grade</b><div class="mut small">sup. esq. → sup. dir. → inf. dir. → inf. esq.</div></div>
+  </div>
+
+  <div class="actions">
+    <button id="btnCapture" class="pri" style="flex:1.6">Capturar</button>
+    <label class="btn" for="fileIn" style="margin:0">Abrir foto</label>
     <input type="file" id="fileIn" accept="image/*" style="display:none">
   </div>
-  <div class="row">
-    <button id="btnLock" class="small">🔒 Travar exposição/BB</button>
-    <button id="btnRedoCard" class="small" disabled>↺ Refazer cartão</button>
-    <button id="btnUndo" class="small" disabled>⌫ Desfazer toque</button>
-    <button id="btnReset" class="small" disabled>🔄 Nova foto</button>
+  <div class="actions">
+    <button id="btnLock" class="sm">Travar exposição/BB</button>
+    <button id="btnUndo" class="sm" disabled>Desfazer toque</button>
+    <button id="btnRedoCard" class="sm" disabled>Refazer cartão</button>
+    <button id="btnReset" class="sm" disabled>Nova foto</button>
+  </div>
+
+  <div id="qPanel" class="card" style="display:none">
+    <div class="between"><h3>Qualidade da calibração</h3><span class="cap" id="qModelTag"></span></div>
+    <div class="between" style="margin-top:8px"><span class="mut">ΔE₀₀ médio nas cores</span><b><span id="qCal">0,0</span> · <span id="qLvl">Boa</span></b></div>
+    <div class="scale"><i style="flex:4;background:#7FA66A;border-radius:4px 0 0 4px"></i><i style="flex:3;background:#D9A441"></i><i style="flex:3;background:#C4604A;border-radius:0 4px 4px 0"></i><span class="mk" id="qMark" style="left:8%"></span></div>
+    <div class="scl"><span>0</span><span>4</span><span>7</span><span>10</span></div>
+    <div class="qrow" style="margin-top:8px"><span class="mut">Patches usados</span><b id="qPatches">—</b></div>
+    <div class="qrow"><span class="mut">Modelo</span><b id="qModel">—</b></div>
   </div>
 
   <div id="resultBox" class="result">
-    <div style="font-size:.78rem;color:#4a3626">COR MUNSELL ESTIMADA · <span id="rCond"></span></div>
-    <div id="rMun" class="mun">—</div>
-    <div id="rName" class="mname"></div>
+    <div class="cap">Resultado · amostra <span id="rCond"></span> · <span id="rPts"></span></div>
+    <div class="rhead"><div id="rMun" class="mun serif">—</div><span id="rPill" class="pill">Confiança boa</span></div>
+    <div class="mname"><span id="rName"></span></div>
     <div id="rQual" class="hint"></div>
-    <div class="sw"><div id="swMeas">medido</div><div id="swChip">chip mais próximo</div></div>
-    <table class="top3" id="rTop"></table>
-    <div id="rLab" class="lab"></div>
-    <div id="rCal" style="font-size:.76rem;color:#3b5768;margin-top:6px"></div>
+    <div class="card"><div class="between"><b id="rPageTitle">Página</b><span class="mut small">valor × croma</span></div><div id="rPage"></div></div>
+    <div class="sw"><div id="swMeas">Medido</div><div id="swChip">chip</div></div>
+    <div id="rTop" class="t3"></div>
+    <div id="rLab" class="labline"></div>
+    <div id="rCal" class="labline" style="margin-top:4px"></div>
   </div>
 
   <div id="saveBox" class="card" style="display:none">
-    <h3 style="margin-top:0">💾 Registrar amostra</h3>
-    <div class="grid2">
-      <div><label>ID da amostra</label><input id="fId"></div>
-      <div><label>Horizonte</label><input id="fHor" placeholder="ex.: Bw1"></div>
-      <div><label>Profundidade</label><input id="fProf" placeholder="ex.: 20–40 cm"></div>
-      <div><label>Condição da amostra</label><select id="fCond"><option>úmida</option><option>seca</option></select></div>
+    <h3>Registrar amostra</h3>
+    <div class="grid2" style="margin-top:10px">
+      <div><label for="fId">ID da amostra</label><input id="fId"></div>
+      <div><label for="fHor">Horizonte</label><input id="fHor" placeholder="ex.: Bw1"></div>
+      <div><label for="fProf">Profundidade</label><input id="fProf" placeholder="ex.: 20–40 cm"></div>
+      <div><label for="fCond">Condição</label><select id="fCond"><option>úmida</option><option>seca</option></select></div>
     </div>
-    <div style="margin-top:8px"><label>Notação visual na carta física (opcional — alimenta a validação)</label><input id="fVis" placeholder="ex.: 5YR 4/6"></div>
-    <div style="margin-top:8px"><label>Observações</label><input id="fObs"></div>
-    <label style="margin-top:8px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="fGps" checked style="width:auto"> registrar coordenadas GPS</label>
-    <div class="row"><button id="btnSave" class="primary">Salvar amostra</button></div>
+    <div style="margin-top:10px"><label for="fVis">Notação lida na carta física (opcional · alimenta a validação)</label><input id="fVis" placeholder="ex.: 5YR 4/6"></div>
+    <div style="margin-top:10px"><label for="fObs">Observações</label><input id="fObs"></div>
+    <label style="margin-top:10px;display:flex;gap:8px;align-items:center;font-size:.85rem"><input type="checkbox" id="fGps" checked> registrar coordenadas GPS</label>
+    <div class="actions"><button id="btnSave" class="pri">Salvar amostra</button></div>
   </div>
+</section>
 
-  <h3>📋 Amostras salvas <span id="nSamples" style="font-weight:400;font-size:.8rem"></span></h3>
-  <div id="list" class="card" style="padding:6px 12px"></div>
-  <div class="row">
-    <button id="btnCsv" class="small">⬇️ CSV</button>
-    <button id="btnGeo" class="small">🗺️ GeoJSON</button>
-    <button id="btnClear" class="small">🗑️ Apagar tudo</button>
-  </div>
+<section id="v_notebook" style="display:none">
+  <div class="between"><h2>Caderneta</h2><span class="mut small" id="nSamples">0 amostras</span></div>
+  <div id="list" class="card" style="padding:0 14px"></div>
   <div id="valBox" class="card" style="display:none"></div>
+  <div class="actions"><button id="btnCsv">Exportar CSV</button><button id="btnGeo">Exportar GeoJSON</button></div>
+  <div class="actions"><button id="btnClear" class="sm">Apagar tudo</button></div>
+</section>
 
-  <details>
-    <summary>⚙️ Ajustes</summary>
-    <div style="margin-top:8px">
-      <label>Cartão de referência</label>
-      <select id="cardSel"><option value="cc24">ColorChecker Classic / Mini (24 patches)</option><option value="custom">Cartão personalizado</option></select>
-      <label style="margin-top:8px">Raio da amostragem do solo: <b id="roiVal"></b>% da largura</label>
-      <input type="range" id="roi" min="0.5" max="5" step="0.5" value="1.5">
-      <label style="margin-top:8px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="reuseCal" style="width:auto"> reutilizar calibração salva em novas fotos <span style="color:#774d2b">(só vale com a mesma luz e câmera travada)</span></label>
-      <div id="customBox" style="display:none;margin-top:8px">
-        <div class="grid2"><div><label>Linhas</label><input id="cRows" type="number" value="4"></div><div><label>Colunas</label><input id="cCols" type="number" value="6"></div></div>
-        <label style="margin-top:6px">Valores L* a* b* (D50), um patch por linha, na ordem da leitura (esquerda→direita, cima→baixo)</label>
-        <textarea id="cLabs" rows="5" placeholder="96.5 -0.5 1.2&#10;…"></textarea>
-        <div class="row"><button id="btnCustom" class="small">Salvar cartão</button></div>
-      </div>
+<section id="v_settings" style="display:none">
+  <h2>Ajustes</h2>
+  <div class="card">
+    <label for="cardSel">Cartão de referência</label>
+    <select id="cardSel"><option value="cc24">ColorChecker Classic / Mini (24 patches)</option><option value="custom">Cartão personalizado</option></select>
+    <label for="roi" style="margin-top:12px">Raio da amostragem do solo: <b id="roiVal"></b>% da largura</label>
+    <input type="range" id="roi" min="0.5" max="5" step="0.5" value="1.5">
+    <label style="margin-top:12px;display:flex;gap:8px;align-items:flex-start;font-size:.85rem"><input type="checkbox" id="reuseCal" style="margin-top:3px"> <span>reutilizar calibração salva em novas fotos <span style="color:var(--warn)">(só vale com a mesma luz e a câmera travada)</span></span></label>
+    <div id="customBox" style="display:none;margin-top:12px">
+      <div class="grid2"><div><label for="cRows">Linhas</label><input id="cRows" type="number" value="4"></div><div><label for="cCols">Colunas</label><input id="cCols" type="number" value="6"></div></div>
+      <label for="cLabs" style="margin-top:8px">Valores L* a* b* (D50), um patch por linha, na ordem de leitura</label>
+      <textarea id="cLabs" rows="5" placeholder="96.5 -0.5 1.2&#10;…"></textarea>
+      <div class="actions"><button id="btnCustom" class="sm">Salvar cartão</button></div>
     </div>
-  </details>
-
-  <details>
-    <summary>📖 Como medir (protocolo)</summary>
+  </div>
+  <details open>
+    <summary>Como medir</summary>
     <ul>
       <li>Fotografe <b>solo e cartão no mesmo quadro</b>, no mesmo plano, sob <b>luz do dia direta</b> (sol é mais preciso que nublado). Evite sombras parciais e brilho.</li>
-      <li>Toque os <b>4 cantos do cartão</b> na ordem: sup. esquerdo → sup. direito → inf. direito → inf. esquerdo (cantos da grade de patches).</li>
-      <li>Depois toque em <b>1 a 5 pontos do solo</b> (agregado limpo, fresco, de superfície plana). O app usa a mediana.</li>
-      <li>Verifique o aviso de qualidade. Se for "fraca", repita com melhor luz.</li>
+      <li>Toque os <b>4 cantos da grade do cartão</b>: sup. esquerdo → sup. direito → inf. direito → inf. esquerdo.</li>
+      <li>Toque <b>1 a 5 pontos do solo</b> (agregado limpo, superfície plana). O app usa a mediana.</li>
+      <li>Leia o aviso de qualidade. Se for fraca, repita com melhor luz.</li>
       <li>Registre se a amostra está <b>úmida ou seca</b>, como na carta Munsell.</li>
-      <li>Para validar: anote a notação lida na carta física e compare (painel de validação).</li>
-      <li>Câmeras: o app tenta travar exposição/BB, mas isso não é suportado em todos os aparelhos (ex.: iOS). Alternativa: tirar a foto no app da câmera (modo manual/Pro) e usar “Abrir foto”.</li>
+      <li>Para validar: anote a notação lida na carta física e compare na Caderneta.</li>
+      <li>O app tenta travar exposição/BB, mas isso não é suportado em todos os aparelhos (ex.: iOS). Alternativa: tirar a foto na câmera nativa (modo manual) e usar “Abrir foto”.</li>
     </ul>
   </details>
-
-  <div class="disc">⚠️ Ferramenta de <b>apoio à descrição</b>. Não substitui a carta Munsell nem um colorímetro. Os chips vêm dos dados Munsell Renotation (adaptados de C para D65); a carta física tem pigmentos que diferem levemente. Valide antes de usar em levantamentos.</div>
-  <div class="foot">calibração afim RGB-linear→XYZ (D65) por mínimos quadrados · ΔE CIEDE2000 · 359 chips Munsell<br>funciona offline após a primeira abertura (HTTPS)</div>
+  <div class="disc"><b>Ferramenta de apoio à descrição.</b> Não substitui a carta Munsell nem um colorímetro. Os chips vêm dos dados Munsell Renotation (adaptados de C para D65); a carta física tem pigmentos que diferem levemente. Valide antes de usar em levantamentos.</div>
+  <div class="foot">calibração RGB-linear→XYZ (D65) por mínimos quadrados · ΔE CIEDE2000 · 359 chips Munsell<br>funciona offline após a primeira abertura (HTTPS)</div>
+</section>
 </div>
+
+<nav class="tabs" aria-label="Seções">
+  <button type="button" class="tab on" data-v="measure"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Medir</button>
+  <button type="button" class="tab" data-v="notebook"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Caderneta</button>
+  <button type="button" class="tab" data-v="settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Ajustes</button>
+</nav>
 
 <script>
 /*DATA-START*/
@@ -200,14 +240,22 @@ const CARD_CC={rows:4,cols:6,xyz:CC_XYZ,name:'ColorChecker Classic'};
 function getCard(){if(S.cardKey==='custom'&&S.customCard)return{rows:S.customCard.rows,cols:S.customCard.cols,xyz:S.customCard.labs.map(lab50toXYZ65),name:'Personalizado'};return CARD_CC;}
 
 function setHint(t,cls){const h=$('hint');h.textContent=t;h.className='hint'+(cls?' '+cls:'');}
-function setStep(i){document.querySelectorAll('.step').forEach(e=>{const s=+e.dataset.s;e.className='step'+(s<i?' done':s===i?' on':'');});}
+const CHK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const STEP_T=['Foto','Cartão de referência','Solo','Resultado'];
+function setStep(i){document.querySelectorAll('.seg').forEach(e=>{e.classList.toggle('on',+e.dataset.s<=Math.min(i,2));});$('stepTitle').textContent=STEP_T[i];$('stepNo').textContent=i<3?'PASSO '+(i+1)+' DE 3':'CONCLUÍDO';}
 function setMode(m){S.mode=m;
   if(m==='live'){setStep(0);}
   if(m==='card'){setStep(1);setHint('Toque os 4 cantos da grade do cartão: sup. esq. → sup. dir. → inf. dir. → inf. esq.');}
   if(m==='soil'){setStep(2);setHint('Toque 1 a 5 pontos do solo (agregado limpo, sem sombra nem brilho).');}
+  $('guide').style.display=m==='card'?'flex':'none';
   $('btnRedoCard').disabled=!S.captured;$('btnReset').disabled=!S.captured;$('btnUndo').disabled=!S.captured;
 }
-
+function renderQ(){const c=S.cal;if(!c){$('qPanel').style.display='none';return;}
+  $('qPanel').style.display='block';const m=c.cmean,lvl=m<=4?'Boa':m<=7?'Moderada':'Ruim';
+  $('qCal').textContent=m.toFixed(1).replace('.',',');$('qLvl').textContent=lvl;$('qLvl').style.color=m<=4?'#3F5A22':m<=7?'#6E4300':'#8A2A1B';
+  $('qMark').style.left=Math.min(97,m*10)+'%';$('qPatches').textContent=c.nUsed+'/'+c.nTotal;$('qModel').textContent=c.model;$('qModelTag').textContent=c.card||'';}
+function showView(v){['measure','notebook','settings'].forEach(k=>{$('v_'+k).style.display=k===v?'block':'none';});document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));window.scrollTo(0,0);}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>showView(t.dataset.v));
 // ---------- câmera ----------
 async function initCamera(){
   if(!window.isSecureContext||!navigator.mediaDevices){setHint('Câmera ao vivo exige HTTPS. Use “Abrir foto” ou hospede o app em HTTPS.','warn');return;}
@@ -242,7 +290,7 @@ function afterImage(){
   if(S.reuse&&S.cal){setMode('soil');setHint('Usando calibração anterior (ΔE médio '+S.cal.cmean.toFixed(1)+'). Toque os pontos do solo.','warn');}
   else if(S.reuse&&saved&&saved.M){S.cal=Object.assign({},saved,{corr:mkCorr(saved.an)});setMode('soil');setHint('Usando calibração salva de '+new Date(saved.time).toLocaleString('pt-BR')+'. Toque os pontos do solo.','warn');}
   else{S.cal=null;setMode('card');}
-  draw();
+  renderQ();draw();
 }
 $('btnCapture').onclick=()=>{
   if(!video.videoWidth){setHint('Câmera ainda não está pronta.','warn');return;}
@@ -255,9 +303,9 @@ $('fileIn').onchange=async e=>{
   e.target.value='';
 };
 function resetAll(){S.captured=false;S.corners=[];S.soil=[];S.result=null;base.style.display='none';ov.style.display='none';video.style.display=S.stream?'block':'none';
-  $('resultBox').style.display='none';$('saveBox').style.display='none';setMode('live');if(S.stream)liveLoop();else setHint('Abra uma foto ou capture com a câmera.');}
+  $('resultBox').style.display='none';$('saveBox').style.display='none';S.cal=null;renderQ();setMode('live');if(S.stream)liveLoop();else setHint('Abra uma foto ou capture com a câmera.');}
 $('btnReset').onclick=resetAll;
-$('btnRedoCard').onclick=()=>{if(!S.captured)return;S.corners=[];S.cal=null;S.soil=[];S.result=null;$('resultBox').style.display='none';$('saveBox').style.display='none';setMode('card');draw();};
+$('btnRedoCard').onclick=()=>{if(!S.captured)return;S.corners=[];S.cal=null;S.soil=[];S.result=null;$('resultBox').style.display='none';$('saveBox').style.display='none';renderQ();setMode('card');draw();};
 $('btnUndo').onclick=()=>{
   if(S.mode==='card'&&S.corners.length){S.corners.pop();}
   else if(S.mode==='soil'&&S.soil.length){S.soil.pop();updateResult();}
@@ -308,7 +356,7 @@ function runCalibration(){
   S.cal={M:chosen.M,an:chosen.an,corr:chosen.corr,model,mean,cmean,max,nUsed:idx.length,nTotal:n,rot,time:Date.now(),card:card.name,patches:P.map((p,i)=>({x:p.x,y:p.y,r:p.r,used:use[i],de:chosen.dEs[i]}))};
   LS.set('sm2.cal',{M:chosen.M,an:chosen.an,model,mean,cmean,max,nUsed:idx.length,nTotal:n,time:S.cal.time,card:card.name});
   const q2=Math.max(cmean,0),cls=q2<=4?'ok':q2<=7?'warn':'bad';
-  setMode('soil');
+  renderQ();setMode('soil');
   setHint('Calibração ('+model+'): ΔE médio nas cores '+cmean.toFixed(1)+' (máx. '+max.toFixed(1)+'), '+idx.length+'/'+n+' patches usados'+(rot?', cartão girado 180° detectado':'')+'. '+(cls==='ok'?'Boa.':cls==='warn'?'Atenção: qualidade moderada.':'Ruim: refaça com melhor luz.')+' Agora toque o solo.',cls);
   if(S.soil.length)updateResult();
 }
@@ -323,7 +371,7 @@ function addSoil(x,y){
 
 // ---------- resultado ----------
 function updateResult(){
-  if(!S.cal||!S.soil.length){S.result=null;$('resultBox').style.display='none';$('saveBox').style.display='none';return;}
+  if(!S.cal||!S.soil.length){S.result=null;$('resultBox').style.display='none';$('saveBox').style.display='none';if(S.cal&&S.mode==='soil')setStep(2);return;}
   const agg=[0,1,2].map(c=>median(S.soil.map(p=>p.s.rgb[c])));
   const lab=xyz2lab(calXYZ(agg));
   const spread=Math.max(...S.soil.map(p=>de2000(xyz2lab(calXYZ(p.s.rgb)),lab)));
@@ -339,17 +387,33 @@ function updateResult(){
   if(top[1]&&top[1].de-best.de<1)msgs.push('1º e 2º colocados muito próximos — confira na carta física');
   S.result={lab,best,top,spread,clip,level,msgs,n:S.soil.length};
   $('resultBox').style.display='block';$('saveBox').style.display='block';setStep(3);
-  $('rCond').textContent='amostra '+$('fCond').value;
-  $('rMun').textContent=best.n;$('rName').textContent=munsellName(best.n)+' (nome aproximado — conferir)';
-  const q=$('rQual');q.className='hint '+level;q.textContent=(level==='ok'?'Confiança boa. ':level==='warn'?'Atenção: ':'Baixa confiança: ')+(msgs.join('; ')||'sem alertas')+'.';
-  $('swMeas').style.background=lab2css(lab);$('swMeas').textContent='medido';
-  $('swChip').style.background=lab2css(best.lab);$('swChip').textContent=best.n;
-  $('rTop').innerHTML=top.map((t,i)=>'<tr><td>'+(i+1)+'º</td><td><b>'+t.n+'</b></td><td>ΔE₀₀ '+t.de.toFixed(1)+'</td><td><span style="display:inline-block;width:18px;height:18px;border-radius:5px;background:'+lab2css(t.lab)+';border:1px solid #fff;box-shadow:0 1px 2px #0006"></span></td></tr>').join('');
-  $('rLab').textContent='L* '+lab[0].toFixed(1)+'  a* '+lab[1].toFixed(1)+'  b* '+lab[2].toFixed(1)+'  ('+S.soil.length+' pt)';
-  $('rCal').textContent='Calibração '+S.cal.card+' ('+S.cal.model+'): ΔE₀₀ médio nas cores '+S.cal.cmean.toFixed(1)+', '+S.cal.nUsed+'/'+S.cal.nTotal+' patches · D65';
+  $('rCond').textContent=$('fCond').value;$('rPts').textContent=S.soil.length+(S.soil.length===1?' ponto':' pontos');
+  $('rMun').textContent=best.n;$('rName').textContent=munsellName(best.n)+' · nome aproximado';
+  const pl=$('rPill');pl.className='pill'+(level==='ok'?'':' '+level);pl.textContent=level==='ok'?'Confiança boa':level==='warn'?'Atenção':'Baixa confiança';
+  const q=$('rQual');if(msgs.length){q.style.display='block';q.className='hint '+(level==='ok'?'':level);q.textContent=msgs.join('; ').replace(/^./,c=>c.toUpperCase())+'.';}else{q.style.display='none';q.textContent='';}
+  $('swMeas').style.background=lab2css(lab);$('swMeas').textContent='Medido';
+  $('swChip').style.background=lab2css(best.lab);$('swChip').textContent='Chip '+best.n;
+  renderPage(best,top);
+  $('rTop').innerHTML=top.map((t,i)=>'<div class="r"><span class="mut" style="width:20px">'+(i+1)+'º</span><i style="background:'+lab2css(t.lab)+'"></i><b>'+t.n+'</b><span class="mut">ΔE₀₀ '+t.de.toFixed(1).replace('.',',')+'</span></div>').join('');
+  $('rLab').textContent='L* '+lab[0].toFixed(1).replace('.',',')+' · a* '+lab[1].toFixed(1).replace('.',',')+' · b* '+lab[2].toFixed(1).replace('.',',');
+  $('rCal').textContent='Calibração '+S.cal.card+' ('+S.cal.model+'): ΔE₀₀ médio '+S.cal.cmean.toFixed(1).replace('.',',')+', '+S.cal.nUsed+'/'+S.cal.nTotal+' patches · D65';
   const nid=nextId();if(!$('fId').value)$('fId').value=nid;
 }
-$('fCond').onchange=()=>{if(S.result)$('rCond').textContent='amostra '+$('fCond').value;};
+// página Munsell (valor × croma) da notação encontrada
+function renderPage(best,top){
+  const m=parseMunsell(best.n),box=$('rPage');
+  const key=m.neutral?'N':m.num+m.fam,rank={};top.forEach((t,i)=>rank[t.n]=i+1);
+  const chips=MCHIPS.map(c=>({c,p:parseMunsell(c.n)})).filter(x=>x.p&&(m.neutral?x.p.neutral:(!x.p.neutral&&x.p.num+x.p.fam===key)));
+  $('rPageTitle').textContent=m.neutral?'Neutros':'Página '+key;
+  const cellOf=x=>{if(!x)return'<div class="cell empty"></div>';return'<div class="cell'+(x.c.n===best.n?' best':'')+'" title="'+x.c.n+'" style="background:'+lab2css(x.c.lab)+'">'+(rank[x.c.n]>1?'<span class="rk">'+rank[x.c.n]+'</span>':'')+'</div>';};
+  if(m.neutral){const vs=chips.map(x=>x).sort((a,b)=>b.p.value-a.p.value);box.innerHTML='<div class="pg" style="grid-template-columns:repeat('+vs.length+',1fr)">'+vs.map(x=>'<div class="cl">'+x.p.value+'</div>').join('')+vs.map(cellOf).join('')+'</div>';return;}
+  const vals=[...new Set(chips.map(x=>x.p.value))].sort((a,b)=>b-a),chs=[...new Set(chips.map(x=>x.p.chroma))].sort((a,b)=>a-b);
+  const map={};chips.forEach(x=>map[x.p.value+'/'+x.p.chroma]=x);
+  let h='<div class="pg" style="grid-template-columns:24px repeat('+chs.length+',1fr)"><div></div>'+chs.map(c=>'<div class="cl">'+c+'</div>').join('');
+  vals.forEach(v=>{h+='<div class="rl">'+v+'</div>'+chs.map(c=>cellOf(map[v+'/'+c])).join('');});
+  box.innerHTML=h+'</div>';
+}
+$('fCond').onchange=()=>{if(S.result)$('rCond').textContent=$('fCond').value;};
 
 // ---------- overlay ----------
 function draw(){
@@ -378,8 +442,10 @@ $('btnSave').onclick=async()=>{
   setHint('Amostra salva'+(pos?' com GPS':'')+'. Toque outro ponto ou tire nova foto.','ok');renderList();
 };
 function renderList(){
-  $('nSamples').textContent='('+samples.length+')';
-  $('list').innerHTML=samples.length?samples.slice().reverse().map((s,ri)=>{const i=samples.length-1-ri;return '<div class="s-item"><div class="dot" style="background:'+lab2css(s.lab)+'"></div><div class="t"><b>'+esc(s.id)+'</b> · '+esc(s.munsell)+' <small>'+esc(s.nome)+' · '+esc(s.cond)+(s.hor?' · '+esc(s.hor):'')+(s.prof?' · '+esc(s.prof):'')+' · ΔE '+s.de+(s.visual?' · carta: '+esc(s.visual):'')+(s.lat!=null?' · 📍':'')+'</small></div><button class="small" data-del="'+i+'" style="flex:none">✕</button></div>';}).join(''):'<div style="padding:8px;font-size:.84rem;color:#5a7686">Nenhuma amostra ainda.</div>';
+  $('nSamples').textContent=samples.length+(samples.length===1?' amostra':' amostras');$('sampleTag').textContent='AMOSTRA '+nextId();
+  $('list').innerHTML=samples.length?samples.slice().reverse().map((s,ri)=>{const i=samples.length-1-ri;const vm=parseMunsell(s.visual),am=parseMunsell(s.munsell);const same=vm&&am&&vm.text===am.text;
+    const chk=s.visual?'<div class="chk'+(same?'':' diff')+'">'+(same?CHK:'')+'carta '+esc(s.visual)+'</div>':'';
+    return '<div class="s-item"><div class="dot" style="background:'+lab2css(s.lab)+'"></div><div class="t"><b>'+esc(s.id)+' · '+esc(s.munsell)+'</b><small>'+esc(s.nome)+(s.hor?' · '+esc(s.hor):'')+(s.prof?' · '+esc(s.prof):'')+' · '+esc(s.cond)+' · ΔE '+String(s.de).replace('.',',')+(s.lat!=null?' · GPS':'')+'</small></div>'+chk+'<button class="sm" data-del="'+i+'" aria-label="Remover amostra '+esc(s.id)+'" style="flex:none;min-width:44px;padding:0">✕</button></div>';}).join(''):'<div class="empty">Nenhuma amostra ainda. Meça e salve na aba Medir.</div>';
   list_bind();renderVal();
 }
 function list_bind(){document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Remover esta amostra?')){samples.splice(+b.dataset.del,1);LS.set(KEY,samples);renderList();}});}
@@ -401,10 +467,11 @@ function renderVal(){
   const v=samples.map(s=>({s,a:parseMunsell(s.munsell),b:parseMunsell(s.visual)})).filter(x=>x.a&&x.b&&!x.a.neutral&&!x.b.neutral);
   const box=$('valBox');if(!v.length){box.style.display='none';return;}
   box.style.display='block';
-  const n=v.length,ex=v.filter(x=>x.a.text===x.b.text).length,h1=v.filter(x=>hueSteps(x.a.hueIdx,x.b.hueIdx)<=1).length,v1=v.filter(x=>Math.abs(x.a.value-x.b.value)<=1).length,c1=v.filter(x=>Math.abs(x.a.chroma-x.b.chroma)<=1).length,all=v.filter(x=>hueSteps(x.a.hueIdx,x.b.hueIdx)<=1&&Math.abs(x.a.value-x.b.value)<=1&&Math.abs(x.a.chroma-x.b.chroma)<=1).length;
+  const n=v.length,ex=v.filter(x=>x.a.text===x.b.text).length,h1=v.filter(x=>hueSteps(x.a.hueIdx,x.b.hueIdx)<=1).length,v1=v.filter(x=>Math.abs(x.a.value-x.b.value)<=1).length,c1=v.filter(x=>Math.abs(x.a.chroma-x.b.chroma)<=1).length;
   const mv=v.reduce((s,x)=>s+Math.abs(x.a.value-x.b.value),0)/n,mc=v.reduce((s,x)=>s+Math.abs(x.a.chroma-x.b.chroma),0)/n,mh=v.reduce((s,x)=>s+hueSteps(x.a.hueIdx,x.b.hueIdx),0)/n;
-  const p=k=>Math.round(100*k/n)+'%';
-  box.innerHTML='<h3 style="margin-top:0">✅ Validação (app × carta física) · n = '+n+'</h3><div style="font-size:.84rem;color:#1a414f;line-height:1.5">Chip idêntico: <b>'+p(ex)+'</b><br>Matiz ±1 passo (2,5): <b>'+p(h1)+'</b> · Valor ±1: <b>'+p(v1)+'</b> · Croma ±1: <b>'+p(c1)+'</b><br>Os 3 componentes dentro da tolerância: <b>'+p(all)+'</b><br>Erro médio absoluto: matiz '+mh.toFixed(2)+' passos · valor '+mv.toFixed(2)+' · croma '+mc.toFixed(2)+'</div>';
+  const pc=k=>Math.round(100*k/n),f=x=>x.toFixed(2).replace('.',',');
+  const bar=(k,val)=>'<div class="vrow"><span>'+k+'</span><b>'+pc(val)+' %</b></div><div class="bar"><i style="width:'+pc(val)+'%"></i></div>';
+  box.innerHTML='<div class="between"><h3>Validação · app × carta física</h3><span class="mut small">n = '+n+'</span></div>'+bar('Matiz ±1 passo (2,5)',h1)+bar('Valor ±1',v1)+bar('Croma ±1',c1)+'<div class="labline">Chip idêntico: <b style="color:var(--ink)">'+ex+' de '+n+'</b> ('+pc(ex)+' %)<br>Erro médio absoluto: matiz '+f(mh)+' passos · valor '+f(mv)+' · croma '+f(mc)+'</div>';
 }
 
 // ---------- ajustes ----------
